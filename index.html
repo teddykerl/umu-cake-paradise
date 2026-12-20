@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/umu-mark.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/umu-logo.png">
 <link rel="stylesheet" href="css/site.css">
 
@@ -112,10 +113,10 @@
     </div>
     <div class="melt__card">
       <div class="melt__frames" id="meltFrames">
-        <img src="assets/img/p003.webp" alt="A birthday cake in cream and blue-grey ombré with a dark drip, a butterfly and a Happy Birthday topper" width="1500" height="2000">
-        <img src="assets/img/p224.webp" alt="A white graduation cake with a blue cap, a rolled scroll and CONGRATULATIONS piped around the board" width="1500" height="2000" loading="lazy">
-        <img src="assets/img/p281.webp" alt="A white first-grade cake with a crayon band, red letters, a red cap and a FIRST GRADE HERE I COME topper" width="1500" height="2000" loading="lazy">
-        <img src="assets/img/p016.webp" alt="A blue birthday cake with a gold fan topper, silver and blue pearls and a gold Happy Birthday plaque" width="1500" height="2000" loading="lazy">
+        <img src="assets/img/p003.webp" srcset="assets/img/p003-sm.webp 480w, assets/img/p003-md.webp 900w, assets/img/p003.webp 1200w" sizes="(max-width: 760px) 55vw, 36vw" decoding="async" alt="A birthday cake in cream and blue-grey ombré with a dark drip, a butterfly and a Happy Birthday topper" width="1200" height="1600">
+        <img src="assets/img/p224.webp" srcset="assets/img/p224-sm.webp 480w, assets/img/p224-md.webp 900w, assets/img/p224.webp 1200w" sizes="(max-width: 760px) 55vw, 36vw" decoding="async" alt="A white graduation cake with a blue cap, a rolled scroll and CONGRATULATIONS piped around the board" width="1200" height="1600" loading="lazy">
+        <img src="assets/img/p281.webp" srcset="assets/img/p281-sm.webp 480w, assets/img/p281-md.webp 900w, assets/img/p281.webp 1200w" sizes="(max-width: 760px) 55vw, 36vw" decoding="async" alt="A white first-grade cake with a crayon band, red letters, a red cap and a FIRST GRADE HERE I COME topper" width="1200" height="1600" loading="lazy">
+        <img src="assets/img/p016.webp" srcset="assets/img/p016-sm.webp 480w, assets/img/p016-md.webp 900w, assets/img/p016.webp 1200w" sizes="(max-width: 760px) 55vw, 36vw" decoding="async" alt="A blue birthday cake with a gold fan topper, silver and blue pearls and a gold Happy Birthday plaque" width="1200" height="1600" loading="lazy">
       </div>
     </div>
     <p class="melt__note">Sweet, fresh, and made with love.</p>
@@ -130,8 +131,8 @@
     <p>Two of our first-grade cakes, side by side. Drag across.</p>
   </div>
   <div class="ba" id="ba">
-    <div class="ba__layer ba__before"><img src="assets/img/ba-1.webp" alt="A turquoise READY FOR 1ST GRADE cake with crayon sides, a scroll and a little graduate topper" width="1536" height="1536" loading="lazy"><span class="ba__tag">Ready</span></div>
-    <div class="ba__layer ba__after"><img src="assets/img/ba-2.webp" alt="A white FIRST GRADE HERE I COME cake with a crayon band and a red cap" width="1536" height="1536" loading="lazy"><span class="ba__tag ba__tag--r">Here I come</span></div>
+    <div class="ba__layer ba__before"><img src="assets/img/ba-1.webp" srcset="assets/img/ba-1-sm.webp 640w, assets/img/ba-1.webp 1200w" sizes="(max-width: 760px) 92vw, 44vw" decoding="async" alt="A turquoise READY FOR 1ST GRADE cake with crayon sides, a scroll and a little graduate topper" width="1200" height="1200" loading="lazy"><span class="ba__tag">Ready</span></div>
+    <div class="ba__layer ba__after"><img src="assets/img/ba-2.webp" srcset="assets/img/ba-2-sm.webp 640w, assets/img/ba-2.webp 1200w" sizes="(max-width: 760px) 92vw, 44vw" decoding="async" alt="A white FIRST GRADE HERE I COME cake with a crayon band and a red cap" width="1200" height="1200" loading="lazy"><span class="ba__tag ba__tag--r">Here I come</span></div>
     <div class="ba__handle">
       <div class="ba__knob" id="baKnob" role="slider" tabindex="0" aria-label="Compare two first-grade cakes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
@@ -183,11 +184,11 @@
     <h2 id="menuTitle" class="display">Five ways <em>in.</em></h2>
   </div>
   <div class="acc" id="acc">
-    <button class="acc__panel open" aria-expanded="true"><img src="assets/img/p018.webp" alt="" loading="lazy"><span class="acc__n">01</span><span class="acc__cap"><b>Birthday cakes</b><span>Drips, pearls, gold toppers and a happy birthday on top.</span></span><span class="acc__v" aria-hidden="true">Birthday</span></button>
-    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p226.webp" alt="" loading="lazy"><span class="acc__n">02</span><span class="acc__cap"><b>Graduation cakes</b><span>Caps, scrolls and the graduate's name, for every class.</span></span><span class="acc__v" aria-hidden="true">Graduation</span></button>
-    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p036.webp" alt="" loading="lazy"><span class="acc__n">03</span><span class="acc__cap"><b>Back-to-school cakes</b><span>Crayons, pencils and a ready-for-first-grade sign.</span></span><span class="acc__v" aria-hidden="true">School</span></button>
-    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p071.webp" alt="" loading="lazy"><span class="acc__n">04</span><span class="acc__cap"><b>Bouquets</b><span>Red and white rose bouquets, wrapped and ready to give.</span></span><span class="acc__v" aria-hidden="true">Bouquets</span></button>
-    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p162.webp" alt="" loading="lazy"><span class="acc__n">05</span><span class="acc__cap"><b>Surprise packages</b><span>A cake with money and rose bouquets, set out together.</span></span><span class="acc__v" aria-hidden="true">Surprise</span></button>
+    <button class="acc__panel open" aria-expanded="true"><img src="assets/img/p018.webp" srcset="assets/img/p018-sm.webp 480w, assets/img/p018-md.webp 900w, assets/img/p018.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="" loading="lazy"><span class="acc__n">01</span><span class="acc__cap"><b>Birthday cakes</b><span>Drips, pearls, gold toppers and a happy birthday on top.</span></span><span class="acc__v" aria-hidden="true">Birthday</span></button>
+    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p226.webp" srcset="assets/img/p226-sm.webp 480w, assets/img/p226-md.webp 900w, assets/img/p226.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="" loading="lazy"><span class="acc__n">02</span><span class="acc__cap"><b>Graduation cakes</b><span>Caps, scrolls and the graduate's name, for every class.</span></span><span class="acc__v" aria-hidden="true">Graduation</span></button>
+    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p036.webp" srcset="assets/img/p036-sm.webp 480w, assets/img/p036-md.webp 900w, assets/img/p036.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="" loading="lazy"><span class="acc__n">03</span><span class="acc__cap"><b>Back-to-school cakes</b><span>Crayons, pencils and a ready-for-first-grade sign.</span></span><span class="acc__v" aria-hidden="true">School</span></button>
+    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p071.webp" srcset="assets/img/p071-sm.webp 480w, assets/img/p071-md.webp 900w, assets/img/p071.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="" loading="lazy"><span class="acc__n">04</span><span class="acc__cap"><b>Bouquets</b><span>Red and white rose bouquets, wrapped and ready to give.</span></span><span class="acc__v" aria-hidden="true">Bouquets</span></button>
+    <button class="acc__panel" aria-expanded="false"><img src="assets/img/p162.webp" srcset="assets/img/p162-sm.webp 657w, assets/img/p162-md.webp 900w, assets/img/p162.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="" loading="lazy"><span class="acc__n">05</span><span class="acc__cap"><b>Surprise packages</b><span>A cake with money and rose bouquets, set out together.</span></span><span class="acc__v" aria-hidden="true">Surprise</span></button>
   </div>
   <p class="menu__note">No menu or prices are posted online. Message us the date, the size and the theme, and we'll take it from there.</p>
 </section>
@@ -209,7 +210,7 @@
     </div>
     <div class="reel">
       <div class="reel__frame">
-        <img class="reel__img" src="assets/img/p210.webp" alt="A surprise package: a pink cake, a HAPPY BIRTHDAY balloon and a plaid gift box of treats" width="1500" height="2000" loading="lazy">
+        <img class="reel__img" src="assets/img/p210.webp" srcset="assets/img/p210-sm.webp 480w, assets/img/p210-md.webp 900w, assets/img/p210.webp 1200w" sizes="(max-width: 760px) 100vw, 40vw" decoding="async" alt="A surprise package: a pink cake, a HAPPY BIRTHDAY balloon and a plaid gift box of treats" width="1200" height="1600" loading="lazy">
       </div>
       <p class="reel__credit">Barnesville, Monrovia</p>
     </div>

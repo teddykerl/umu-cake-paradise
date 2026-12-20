@@ -165,7 +165,9 @@
     const stage = $('#counter'), helix = $('#helix');
     const IMGS = ['p016', 'p281', 'p071', 'p003', 'p224', 'p162', 'p036', 'p210', 'p099',
                   'p018', 'p068', 'p226', 'p158', 'p072'].map(n => n + '-sm');
-    const cards = IMGS.map(n => { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<img src="assets/img/${n}.webp" alt="" decoding="async" draggable="false">`; helix.appendChild(d); return d; });
+    const cards = IMGS.map(n => { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<img alt="" decoding="async" draggable="false">`; d.firstChild.dataset.src = `assets/img/${n}.webp`; helix.appendChild(d); return d; });
+    // the photos only download once the spiral is about a screen away, so they don't hold up the top of the page
+    new IntersectionObserver(([en], ob) => { if (!en.isIntersecting) return; ob.disconnect(); cards.forEach(c => { c.firstChild.src = c.firstChild.dataset.src; }); }, { rootMargin: '120% 0px' }).observe(stage);
     let R, STEP = 360 / Math.ceil(IMGS.length / 2), RISE;   // two turns of the helix
     const layout = () => { const w = Math.min(innerWidth, 1500); R = Math.max(phone() ? 140 : 240, w * (phone() ? .4 : .29)); RISE = Math.min(innerHeight * .05, 46); helix.style.setProperty('--w', Math.max(phone() ? 100 : 140, w * (phone() ? .27 : .12)) + 'px'); };
     let rot = 0, vel = reduce ? 0 : .07, drag = null, scrollV = 0;
@@ -317,7 +319,7 @@
       const tl = gsap.timeline({ scrollTrigger: { trigger: '.melt__stage', start: 'top top', end: `+=${(imgs.length - 1) * 150 + 60}%`, pin: true, scrub: .8 },
         onUpdate: () => {
           const i = Math.max(0, Math.min(imgs.length - 1, Math.floor((tl.time() - LEAD - SWITCH) / STEP) + 1));
-          if (i !== curMelt) { curMelt = i; num.textContent = String(i + 1).padStart(2, '0'); amb.style.setProperty('--amb', `url("${imgs[i].src}")`); }
+          if (i !== curMelt) { curMelt = i; num.textContent = String(i + 1).padStart(2, '0'); amb.style.setProperty('--amb', `url("${imgs[i].src.replace('.webp', '-sm.webp')}")`); }
         } });
       gsap.set(words.slice(1), { opacity: 0, y: 60 });
       for (let i = 1; i < imgs.length; i++) {
