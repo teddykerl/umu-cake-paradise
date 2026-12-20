@@ -309,14 +309,14 @@
         row.style.transform = `translate3d(${x}px,0,0) skewX(${skew.toFixed(2)}deg)`;
       });
 
-      // liquid melt: pinned photo story. Each photo gets a clear hold; the melt only takes ~40% of each step.
+      // liquid melt: pinned photo story. Each photo gets a clear hold; the melt is quick (~30% of each step).
       const imgs = $$('#meltFrames img'), words = $$('.melt__words p'), disp = $('#disp'), turb = $('#turb'), num = $('#meltNum'), amb = $('.melt__ambient'), card = $('.melt__card');
       const melt = { s: 0 }; let curMelt = 0;
-      const LEAD = .8, STEP = 3, SWITCH = .55;                 // timeline units: hold before the first melt, length of each step, when a photo becomes "current"
+      const LEAD = .5, STEP = 2.2, SWITCH = .3;                 // timeline units: hold before the first melt, length of each step, when a photo becomes "current"
       // melt strength follows the card's size (about a quarter of its width), so small screens aren't smeared beyond recognition
       let K = 0; const setK = () => { K = card.offsetWidth * .26; }; setK(); addEventListener('resize', setK);
       // the counter follows the timeline itself (not the scroll position), so it stays right while the scrub catches up
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.melt__stage', start: 'top top', end: `+=${(imgs.length - 1) * 150 + 60}%`, pin: true, scrub: .8 },
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.melt__stage', start: 'top top', end: `+=${(imgs.length - 1) * 110 + 50}%`, pin: true, scrub: .25 },
         onUpdate: () => {
           const i = Math.max(0, Math.min(imgs.length - 1, Math.floor((tl.time() - LEAD - SWITCH) / STEP) + 1));
           if (i !== curMelt) { curMelt = i; num.textContent = String(i + 1).padStart(2, '0'); amb.style.setProperty('--amb', `url("${imgs[i].src.replace('.webp', '-sm.webp')}")`); }
@@ -324,14 +324,14 @@
       gsap.set(words.slice(1), { opacity: 0, y: 60 });
       for (let i = 1; i < imgs.length; i++) {
         const at = LEAD + (i - 1) * STEP;
-        tl.to(melt, { s: 1, duration: .5, ease: 'power2.in' }, at)
-          .to(melt, { s: 0, duration: .7, ease: 'power2.out' }, at + .55)
-          .to(imgs[i], { opacity: 1, duration: .35, ease: 'none' }, at + .4)
-          .to(imgs[i - 1], { opacity: 0, duration: .35, ease: 'none' }, at + .5)
-          .to(words[i - 1], { opacity: 0, y: -60, duration: .35 }, at + .25)
-          .to(words[i], { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, at + .75);
+        tl.to(melt, { s: 1, duration: .25, ease: 'power2.in' }, at)
+          .to(melt, { s: 0, duration: .4, ease: 'power2.out' }, at + .28)
+          .to(imgs[i], { opacity: 1, duration: .2, ease: 'none' }, at + .15)
+          .to(imgs[i - 1], { opacity: 0, duration: .2, ease: 'none' }, at + .22)
+          .to(words[i - 1], { opacity: 0, y: -60, duration: .2 }, at + .05)
+          .to(words[i], { opacity: 1, y: 0, duration: .35, ease: 'power3.out' }, at + .3);
       }
-      tl.to({}, { duration: 1.2 });                           // hold on the last photo
+      tl.to({}, { duration: .9 });                           // hold on the last photo
       gsap.fromTo('.melt__card', { scale: .82, rotate: -3 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.melt', start: 'top bottom', end: 'top top', scrub: true } });
       gsap.ticker.add(t => {
         disp.setAttribute('scale', (melt.s * K).toFixed(1));
