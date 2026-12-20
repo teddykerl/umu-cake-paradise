@@ -2,3 +2,5 @@
 src/
 # signed Facebook image links used during collection
 docs/picks*.json
+
+.vercel

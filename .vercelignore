@@ -1,0 +1,5 @@
+# only the website is uploaded: no original downloads, fonts or build scripts
+src/
+docs/
+.git/
+README.md
