@@ -1,0 +1,4 @@
+# original Facebook downloads and font files: only needed to rebuild images and the logo
+src/
+# signed Facebook image links used during collection
+docs/picks*.json
